@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FLOA BANK — Transfert International</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#f6f7f9;
+      --card:#e6f0ff;
+      --muted:#9aa0a6;
+      --text:#22252a;
+      --accent:#7b45ff;
+      --accent-strong:#7c3bff;
+      --input-border:#e6e6e9;
+      --radius:12px;
+      --container-w:390px;
+    }
+
+    html,body{
+      margin:0;
+      font-family:"Poppins";
+      background:#ffffff;
+      color:var(--text);
+      font-size:13px; /* Augmenté de 12px à 13px */
+    }
+
+    .viewport{
+      width:100%;
+      display:flex;
+      justify-content:center;
+      padding:18px 10px;
+    }
+
+    .phone{
+      width:var(--container-w);
+    }
+
+    header.top{
+      padding:12px 14px 4px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .mark{
+      width:26px;
+      height:26px;
+      border-radius:6px;
+      background:#f3e8ff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:14px; /* Augmenté de 13px à 14px */
+    }
+
+    .word{
+      font-size:22px; /* Augmenté de 21px à 22px */
+      font-weight:700;
+      color:var(--accent-strong);
+    }
+
+    .profile{
+      display:flex;
+      align-items:center;
+      gap:6px;
+    }
+
+    .bell{
+      width:30px;
+      height:30px;
+      border-radius:50%;
+      background:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:13px; /* Augmenté de 12px à 13px */
+    }
+
+    .avatar{
+      width:32px;
+      height:32px;
+      border-radius:50%;
+      background:#dfefff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:600;
+      font-size:13px; /* Augmenté de 12px à 13px */
+    }
+
+    h1.page-title{
+      margin:0 0 10px 10px;
+      font-size:16px; /* Augmenté de 15px à 16px */
+      font-weight:600;
+    }
+
+    .card{
+      background:var(--card);
+      margin:4px 10px 10px;
+      border-radius:12px;
+      padding:12px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .balance-row{
+      font-size:12px; /* Augmenté de 11px à 12px */
+      margin-bottom:8px;
+      display:flex;
+      gap:5px;
+      color:var(--muted);
+    }
+
+    .balance-amount{
+      font-size:17px; /* Augmenté de 16px à 17px */
+      font-weight:700;
+      color:var(--text);
+    }
+
+    .muted-line{
+      font-size:12px; /* Augmenté de 11px à 12px */
+      color:var(--muted);
+      margin-bottom:10px;
+      display:flex;
+      align-items:center;
+      gap:5px;
+    }
+
+    form.pay{
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+    }
+
+    label{
+      font-size:12px; /* Augmenté de 11px à 12px */
+      color:#6f7478;
+      margin-bottom:3px;
+      display:block;
+    }
+
+    .input,
+    .amount{
+      width:100%;
+      box-sizing:border-box;
+      border:1px solid var(--input-border);
+      border-radius:10px;
+      padding:10px;
+      background:#fff;
+      font-size:13px; /* Augmenté de 12px à 13px */
+    }
+
+    .amount{
+      display:flex;
+      align-items:center;
+      gap:6px;
+      padding:8px 10px;
+    }
+
+    .amount input{
+      width:100%;
+      border:0;
+      outline:0;
+      background:transparent;
+      font-size:18px; /* Augmenté de 17px à 18px */
+      font-weight:600;
+    }
+
+    .currency{
+      font-size:14px; /* Augmenté de 13px à 14px */
+      font-weight:600;
+    }
+
+    .btn{
+      width:100%;
+      padding:11px;
+      border:0;
+      border-radius:10px;
+      background:var(--accent);
+      color:white;
+      font-size:14px; /* Augmenté de 13px à 14px */
+      font-weight:600;
+      cursor:pointer;
+    }
+
+    .btn:hover{
+      background:var(--accent-strong);
+    }
+
+    /* Styles pour la page de confirmation */
+    .success-icon{
+      text-align:center;
+      font-size:44px;
+      margin:18px 0;
+    }
+
+    .confirmation-title{
+      text-align:center;
+      font-size:18px; /* Augmenté de 17px à 18px */
+      font-weight:700;
+      margin-bottom:6px;
+      color:var(--accent-strong);
+    }
+
+    .confirmation-subtitle{
+      text-align:center;
+      font-size:13px; /* Augmenté de 12px à 13px */
+      color:var(--muted);
+      margin-bottom:20px;
+    }
+
+    .data-container{
+      background:white;
+      border-radius:10px;
+      padding:14px;
+      margin-bottom:18px;
+    }
+
+    .data-row{
+      display:flex;
+      justify-content:space-between;
+      padding:8px 0;
+      border-bottom:1px solid #f0f0f0;
+    }
+
+    .data-row:last-child{
+      border-bottom:none;
+    }
+
+    .data-label{
+      font-size:12px; /* Augmenté de 11px à 12px */
+      color:var(--muted);
+    }
+
+    .data-value{
+      font-size:13px; /* Augmenté de 12px à 13px */
+      font-weight:600;
+      text-align:right;
+      max-width:60%;
+      word-break:break-word;
+    }
+
+    .montant-value{
+      color:var(--accent-strong);
+      font-size:17px; /* Augmenté de 16px à 17px */
+      font-weight:700;
+    }
+
+    .btn-secondary{
+      background:white;
+      color:var(--accent);
+      border:1px solid var(--accent);
+      margin-top:8px;
+    }
+
+    .btn-secondary:hover{
+      background:#f9f9f9;
+    }
+
+    /* Styles pour le code d'activation */
+    .code-section{
+      background:white;
+      border-radius:10px;
+      padding:16px;
+      margin:16px 0;
+      text-align:center;
+    }
+
+    .code-title{
+      font-size:15px; /* Augmenté de 14px à 15px */
+      font-weight:600;
+      margin-bottom:6px;
+      color:var(--text);
+    }
+
+    .code-subtitle{
+      font-size:12px; /* Augmenté de 11px à 12px */
+      color:var(--muted);
+      margin-bottom:16px;
+    }
+
+    .code-inputs{
+      display:flex;
+      justify-content:center;
+      gap:6px;
+      margin-bottom:16px;
+    }
+
+    .code-input{
+      width:38px;
+      height:42px;
+      border:1px solid var(--input-border);
+      border-radius:6px;
+      text-align:center;
+      font-size:18px;
+      font-weight:600;
+      font-family:"Poppins";
+    }
+
+    .code-input:focus{
+      outline:none;
+      border-color:var(--accent);
+      box-shadow:0 0 0 2px rgba(123, 69, 255, 0.1);
+    }
+
+    .resend-code{
+      font-size:12px; /* Augmenté de 11px à 12px */
+      color:var(--accent);
+      text-decoration:none;
+      cursor:pointer;
+      display:inline-block;
+      margin-top:8px;
+    }
+
+    .resend-code:hover{
+      text-decoration:underline;
+    }
+
+    .timer{
+      font-size:12px; /* Augmenté de 11px à 12px */
+      color:var(--muted);
+      margin-top:3px;
+    }
+
+    /* Styles pour les boutons côte à côte */
+    .button-row{
+      display:flex;
+      gap:10px;
+      margin-top:20px;
+    }
+
+    .btn-red{
+      flex:1;
+      padding:11px;
+      border:0;
+      border-radius:10px;
+      background:#ff4757;
+      color:white;
+      font-size:14px; /* Augmenté de 13px à 14px */
+      font-weight:600;
+      cursor:pointer;
+    }
+
+    .btn-red:hover{
+      background:#ff3742;
+    }
+
+    .btn-green{
+      flex:1;
+      padding:11px;
+      border:0;
+      border-radius:10px;
+      background:#2ed573;
+      color:white;
+      font-size:14px; /* Augmenté de 13px à 14px */
+      font-weight:600;
+      cursor:pointer;
+    }
+
+    .btn-green:hover{
+      background:#25c464;
+    }
+
+    /* Message de succès final */
+    .final-success{
+      text-align:center;
+      padding:16px 0;
+    }
+
+    .final-icon{
+      font-size:54px;
+      margin-bottom:12px;
+    }
+
+    .final-title{
+      font-size:20px; /* Augmenté de 19px à 20px */
+      font-weight:700;
+      color:var(--accent-strong);
+      margin-bottom:8px;
+    }
+
+    .final-subtitle{
+      font-size:14px; /* Augmenté de 13px à 14px */
+      color:var(--muted);
+      margin-bottom:20px;
+    }
+
+    .reference-number{
+      background:#f8f9fa;
+      padding:10px;
+      border-radius:6px;
+      margin:16px 0;
+      font-family:monospace;
+      font-size:15px; /* Augmenté de 14px à 15px */
+      letter-spacing:0.5px;
+    }
+
+    .bottom-nav{
+      background:var(--accent);
+      color:white;
+      display:flex;
+      justify-content:space-around;
+      padding:8px;
+      font-size:11px; /* Augmenté de 10px à 11px */
+    }
+
+    .nav-item{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:3px;
+      cursor:pointer;
+    }
+
+    .nav-icon{
+      width:22px;
+      height:22px;
+      border-radius:5px;
+      background:rgba(255,255,255,0.12);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:12px; /* Augmenté de 11px à 12px */
+    }
+
+    /* Pour gérer l'affichage des pages */
+    .page{
+      display:none;
+    }
+
+    .page.active{
+      display:block;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="viewport">
+    <div class="phone">
+
+      <!-- PAGE 1 : FORMULAIRE DE TRANSFERT -->
+      <div id="page1" class="page active">
+        <header class="top">
+          <div class="logo">
+            <div class="mark">🏠</div>
+            <div class="word">FLOA BANK</div>
+          </div>
+
+          <div class="profile">
+            <div class="bell">🔔</div>
+            <div class="avatar">RB</div>
+          </div>
+        </header>
+
+        <h1 class="page-title">Wykonaj przelew</h1>
+
+        <div class="card">
+          <div class="balance-row">
+            <div>Dostępne saldo:</div>
+            <div class="balance-amount">2 818 573,00 zł</div>
+          </div>
+
+          <div class="muted-line">
+            <svg width="14" height="10" viewBox="0 0 24 24" fill="none">
+              <path d="M3 12h18" stroke="#9aa0a6" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            Wyślij przelew międzynarodowy
+          </div>
+
+          <form class="pay" id="transferForm">
+            <div class="field">
+              <label>Kwota przelewu</label>
+              <div class="amount">
+                <input type="text" id="montant" value="0,00">
+                <div class="currency">zł</div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Imię i nazwisko beneficjenta</label>
+              <input class="input" id="nom">
+            </div>
+
+            <div class="field">
+              <label>IBAN / Numer konta</label>
+              <input class="input" id="iban">
+            </div>
+
+            <div class="field">
+              <label>Kod Banque (BIC / SWIFT)</label>
+              <input class="input" id="bic">
+            </div>
+
+            <div class="field">
+              <label>Nazwa banku</label>
+              <input class="input" id="banque">
+            </div>
+
+            <div class="field">
+              <label>Powód transferu</label>
+              <input class="input" id="motif">
+            </div>
+
+            <button type="button" class="btn" id="submitBtn">Kontynuuj →</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- PAGE 2 : CONFIRMATION AVEC CODE -->
+      <div id="page2" class="page">
+        <header class="top">
+          <div class="logo">
+            <div class="mark">🏠</div>
+            <div class="word">FLOA BANK</div>
+          </div>
+
+          <div class="profile">
+            <div class="bell">🔔</div>
+            <div class="avatar">RB</div>
+          </div>
+        </header>
+
+        <h1 class="page-title">Potwierdzenie przelewu</h1>
+
+        <div class="card">
+          <div class="data-container" id="dataDisplay">
+            <!-- Les données seront affichées ici par JavaScript -->
+          </div>
+
+          <!-- Section du code d'activation -->
+          <div class="code-section" id="codeSection">
+            <div class="code-title">Wprowadź kod aktywacyjny</div>
+            <div class="code-subtitle">Wysłaliśmy 6-cyfrowy kod na Twój telefon</div>
+            
+            <div class="code-inputs">
+              <input type="text" class="code-input" maxlength="1" data-index="0">
+              <input type="text" class="code-input" maxlength="1" data-index="1">
+              <input type="text" class="code-input" maxlength="1" data-index="2">
+              <input type="text" class="code-input" maxlength="1" data-index="3">
+              <input type="text" class="code-input" maxlength="1" data-index="4">
+              <input type="text" class="code-input" maxlength="1" data-index="5">
+            </div>
+
+            <div class="timer" id="timer">Możesz poprosić o nowy kod za: <span id="countdown">59</span>s</div>
+            <a class="resend-code" id="resendCode" style="display:none;">Wyślij nowy kod</a>
+
+            <!-- Boutons côte à côte -->
+            <div class="button-row">
+              <button class="btn-red" id="cancelBtn">Anuluj przelew</button>
+              <button class="btn-green" id="activateBtn">Aktywuj przelew</button>
+            </div>
+          </div>
+
+          <!-- Message de succès final (caché au début) -->
+          <div class="final-success" id="finalSuccess" style="display:none;">
+            <div class="final-icon">🎉</div>
+            <div class="final-title">Przelew wykonany!</div>
+            <div class="final-subtitle">Twój przelew międzynarodowy został pomyślnie zrealizowany</div>
+            
+            <div class="reference-number" id="referenceNumber">
+              <!-- Le numéro de référence sera généré ici -->
+            </div>
+
+            <button class="btn" id="newTransferFinalBtn">Wykonaj nowy przelew</button>
+            <button class="btn btn-secondary" onclick="window.print()">Wydrukuj potwierdzenie</button>
+          </div>
+
+          <!-- Message d'annulation (caché au début) -->
+          <div class="final-success" id="cancelSuccess" style="display:none;">
+            <div class="final-icon">⚠️</div>
+            <div class="final-title">Przelew anulowany</div>
+            <div class="final-subtitle">Twój przelew międzynarodowy został anulowany</div>
+
+            <button class="btn" id="newTransferCancelBtn">Wykonaj nowy przelew</button>
+            <button class="btn btn-secondary" onclick="showPage('page1')">Wróć do strony głównej</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- NAVIGATION (commune aux deux pages) -->
+      <nav class="bottom-nav">
+        <div class="nav-item" onclick="showPage('page1')">
+          <div class="nav-icon">🏠</div>
+          <div>Portfel</div>
+        </div>
+
+        <div class="nav-item" onclick="showPage('page1')">
+          <div class="nav-icon">💸</div>
+          <div>Zapłata</div>
+        </div>
+
+        <div class="nav-item">
+          <div class="nav-icon">📍</div>
+          <div>Mapa wirtualna</div>
+        </div>
+
+        <div class="nav-item">
+          <div class="nav-icon">👤</div>
+          <div>Moje konto</div>
+        </div>
+      </nav>
+
+    </div>
+  </div>
+
+  <script>
+    // Données du transfert
+    let transferData = {
+      montant: "0,00",
+      nom: "",
+      iban: "",
+      bic: "",
+      banque: "",
+      motif: "",
+      date: ""
+    };
+
+    // Code généré aléatoirement
+    let generatedCode = "";
+    let countdownInterval;
+
+    // Fonction pour formater l'IBAN
+    function formatIBAN(iban) {
+      if (!iban) return '';
+      return iban.replace(/(.{4})/g, '$1 ').trim();
+    }
+
+    // Fonction pour générer un code à 6 chiffres
+    function generateCode() {
+      return Math.floor(100000 + Math.random() * 900000).toString();
+    }
+
+    // Fonction pour démarrer le compte à rebours
+    function startCountdown() {
+      let timeLeft = 59;
+      const countdownElement = document.getElementById('countdown');
+      const resendButton = document.getElementById('resendCode');
+      
+      countdownElement.textContent = timeLeft;
+      resendButton.style.display = 'none';
+      
+      clearInterval(countdownInterval);
+      
+      countdownInterval = setInterval(() => {
+        timeLeft--;
+        countdownElement.textContent = timeLeft;
+        
+        if (timeLeft <= 0) {
+          clearInterval(countdownInterval);
+          resendButton.style.display = 'inline-block';
+        }
+      }, 1000);
+    }
+
+    // Fonction pour afficher une page
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+      });
+      document.getElementById(pageId).classList.add('active');
+    }
+
+    // Gestion du bouton "Kontynuuj →"
+    document.getElementById('submitBtn').addEventListener('click', function() {
+      // Récupérer les valeurs des champs
+      transferData.montant = document.getElementById('montant').value;
+      transferData.nom = document.getElementById('nom').value;
+      transferData.iban = document.getElementById('iban').value;
+      transferData.bic = document.getElementById('bic').value;
+      transferData.banque = document.getElementById('banque').value;
+      transferData.motif = document.getElementById('motif').value;
+      transferData.date = new Date().toLocaleString('pl-PL');
+      
+      // Générer un nouveau code
+      generatedCode = generateCode();
+      console.log("Code généré (pour test):", generatedCode);
+      
+      // Réinitialiser les champs de code
+      document.querySelectorAll('.code-input').forEach(input => {
+        input.value = '';
+      });
+      
+      // Afficher les données sur la page 2
+      displayTransferData();
+      
+      // Démarrer le compte à rebours
+      startCountdown();
+      
+      // Afficher la section code et cacher les messages de succès/annulation
+      document.getElementById('codeSection').style.display = 'block';
+      document.getElementById('finalSuccess').style.display = 'none';
+      document.getElementById('cancelSuccess').style.display = 'none';
+      
+      // Passer à la page 2
+      showPage('page2');
+    });
+
+    // Fonction pour afficher les données sur la page 2
+    function displayTransferData() {
+      const dataDisplay = document.getElementById('dataDisplay');
+      dataDisplay.innerHTML = '';
+      
+      const displayData = [
+        { label: 'Kwota przelewu', value: transferData.montant + ' zł', specialClass: 'montant-value' },
+        { label: 'Data wykonania', value: transferData.date },
+        { label: 'Beneficjent', value: transferData.nom },
+        { label: 'IBAN', value: formatIBAN(transferData.iban) },
+        { label: 'Kod SWIFT/BIC', value: transferData.bic },
+        { label: 'Nazwa banku', value: transferData.banque },
+        { label: 'Powód transferu', value: transferData.motif }
+      ];
+      
+      displayData.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'data-row';
+        
+        const label = document.createElement('div');
+        label.className = 'data-label';
+        label.textContent = item.label;
+        
+        const value = document.createElement('div');
+        value.className = 'data-value' + (item.specialClass ? ' ' + item.specialClass : '');
+        value.textContent = item.value || '(nie podano)';
+        
+        row.appendChild(label);
+        row.appendChild(value);
+        dataDisplay.appendChild(row);
+      });
+    }
+
+    // Gestion des inputs de code
+    document.querySelectorAll('.code-input').forEach((input, index) => {
+      input.addEventListener('input', function(e) {
+        // Ne permettre que les chiffres
+        this.value = this.value.replace(/[^0-9]/g, '');
+        
+        // Passer au champ suivant si un chiffre est entré
+        if (this.value.length === 1 && index < 5) {
+          document.querySelector(`.code-input[data-index="${index + 1}"]`).focus();
+        }
+        
+        // Vérifier si tous les champs sont remplis
+        checkCodeCompletion();
+      });
+      
+      input.addEventListener('keydown', function(e) {
+        // Revenir au champ précédent avec Backspace
+        if (e.key === 'Backspace' && this.value === '' && index > 0) {
+          document.querySelector(`.code-input[data-index="${index - 1}"]`).focus();
+        }
+      });
+    });
+
+    // Fonction pour vérifier si le code est complet
+    function checkCodeCompletion() {
+      const inputs = document.querySelectorAll('.code-input');
+      let code = '';
+      let allFilled = true;
+      
+      inputs.forEach(input => {
+        code += input.value;
+        if (input.value === '') {
+          allFilled = false;
+        }
+      });
+      
+      return { code, allFilled };
+    }
+
+    // Gestion du bouton "Aktywuj przelew" (VERT)
+    document.getElementById('activateBtn').addEventListener('click', function() {
+      const { code, allFilled } = checkCodeCompletion();
+      
+      if (!allFilled) {
+        alert('Proszę wprowadzić pełny 6-cyfrowy kod');
+        return;
+      }
+      
+      if (code === generatedCode) {
+        // Code correct - afficher le succès final
+        document.getElementById('codeSection').style.display = 'none';
+        document.getElementById('finalSuccess').style.display = 'block';
+        document.getElementById('cancelSuccess').style.display = 'none';
+        
+        // Générer un numéro de référence
+        const reference = 'REF-' + Date.now().toString().slice(-8);
+        document.getElementById('referenceNumber').textContent = reference;
+        
+        // Arrêter le compte à rebours
+        clearInterval(countdownInterval);
+      } else {
+        alert('Nieprawidłowy kod. Spróbuj ponownie.');
+        // Effacer tous les champs
+        document.querySelectorAll('.code-input').forEach(input => {
+          input.value = '';
+        });
+        // Focus sur le premier champ
+        document.querySelector('.code-input[data-index="0"]').focus();
+      }
+    });
+
+    // Gestion du bouton "Anuluj przelew" (ROUGE)
+    document.getElementById('cancelBtn').addEventListener('click', function() {
+      if (confirm('Czy na pewno chcesz anulować ten przelew?')) {
+        // Afficher le message d'annulation
+        document.getElementById('codeSection').style.display = 'none';
+        document.getElementById('finalSuccess').style.display = 'none';
+        document.getElementById('cancelSuccess').style.display = 'block';
+        
+        // Arrêter le compte à rebours
+        clearInterval(countdownInterval);
+      }
+    });
+
+    // Gestion du renvoi de code
+    document.getElementById('resendCode').addEventListener('click', function() {
+      generatedCode = generateCode();
+      console.log("Nouveau code généré (pour test):", generatedCode);
+      startCountdown();
+      alert('Nowy kod został wysłany na Twój telefon.');
+    });
+
+    // Gestion du bouton "Wykonaj nowy przelew" sur la page finale
+    document.getElementById('newTransferFinalBtn').addEventListener('click', function() {
+      // Réinitialiser le formulaire
+      document.getElementById('montant').value = '0,00';
+      document.getElementById('nom').value = '';
+      document.getElementById('iban').value = '';
+      document.getElementById('bic').value = '';
+      document.getElementById('banque').value = '';
+      document.getElementById('motif').value = '';
+      
+      // Retourner à la page 1
+      showPage('page1');
+    });
+
+    // Gestion du bouton "Wykonaj nowy przelew" sur la page d'annulation
+    document.getElementById('newTransferCancelBtn').addEventListener('click', function() {
+      // Réinitialiser le formulaire
+      document.getElementById('montant').value = '0,00';
+      document.getElementById('nom').value = '';
+      document.getElementById('iban').value = '';
+      document.getElementById('bic').value = '';
+      document.getElementById('banque').value = '';
+      document.getElementById('motif').value = '';
+      
+      // Retourner à la page 1
+      showPage('page1');
+    });
+
+    // Initialisation
+    showPage('page1');
+    
+    // Générer un code initial
+    generatedCode = generateCode();
+  </script>
+</body>
+</html>
